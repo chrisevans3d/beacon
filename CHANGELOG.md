@@ -1,3 +1,8 @@
+# Beacon Lab 1.41.0
+
+- Add Treasure Quest with a weekly star chart, a dashboard card, and a shared reward ledger.
+- Let parents select participating children, correct awards, and claim physical treasures for 15 stars each.
+
 # Beacon Lab 1.40.5 (2026-11-14)
 
 - Upgrade Family Weather & Night Sky and its header card to local astrophotography planning.

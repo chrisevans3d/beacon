@@ -1,6 +1,7 @@
 import { NightSkyCard } from './NightSkyCard';
 import { WeatherHeaderCard } from './WeatherHeaderCard';
 import { FiveDayCard } from './FiveDayCard';
+import { TreasureQuestCard } from '../TreasureQuest';
 import { GroundedCard } from './GroundedCard';
 import { FamilyWeatherCard } from './FamilyWeatherCard';
 import { CardDefinition } from '../../types/dashboard-cards';
@@ -45,6 +46,15 @@ export const cardRegistry: Record<string, CardDefinition> = {
     defaultConfig: {},
     defaultSize: 'lg',
     allowedRegions: ['main'],
+  },
+  'treasure-quest': {
+    type: 'treasure-quest',
+    displayNameKey: 'nav.treasureQuest',
+    icon: '★',
+    component: TreasureQuestCard,
+    defaultConfig: {},
+    defaultSize: 'md',
+    allowedRegions: ['main', 'sidebar'],
   },
   grounded: {
     type: 'grounded',

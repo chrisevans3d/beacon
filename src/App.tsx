@@ -1,3 +1,5 @@
+import { TreasureQuestProvider } from './hooks/useTreasureQuest';
+import { TreasureQuestView } from './components/TreasureQuest';
 import { GroundedProvider } from './hooks/useGrounded';
 import { GroundedView } from './components/Grounded';
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
@@ -162,6 +164,7 @@ export function App() {
   const [showModal, setShowModal] = useState(false);
   const [prefillDate, setPrefillDate] = useState<string | null>(null);
   const [prefillTime, setPrefillTime] = useState<string | null>(null);
+  const [treasureChild, setTreasureChild] = useState<string>();
   const [activeView, setActiveView] = useState<SidebarView>(
     (settings.defaultView as SidebarView) || 'dashboard'
   );
@@ -569,6 +572,10 @@ export function App() {
 
   return (
     <I18nContext.Provider value={i18n}>
+    <TreasureQuestProvider members={members} openChild={id => {
+      setTreasureChild(id);
+      setActiveView('treasure-quest');
+    }}>
     <GroundedProvider members={members}>
     <div className={`beacon ${settings.kioskMode ? 'beacon--kiosk' : `beacon--sidebar-${sidebarPos}`} ${isIngress ? 'beacon--ingress' : ''} ${compact ? 'beacon--compact' : ''}`}>
       {focusInvalid && (
@@ -618,6 +625,8 @@ export function App() {
               sidebarPosition={sidebarPos}
             />
           </>
+        ) : activeView === 'treasure-quest' ? (
+          <TreasureQuestView preferredChild={treasureChild} onBack={() => setActiveView('dashboard')} />
         ) : activeView === 'grounded' ? (
           <GroundedView />
         ) : activeView === 'chores' ? (
@@ -799,6 +808,7 @@ export function App() {
       )}
     </div>
     </GroundedProvider>
+    </TreasureQuestProvider>
     </I18nContext.Provider>
   );
 }

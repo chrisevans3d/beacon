@@ -17,7 +17,7 @@ import * as path from 'node:path';
 const DASHBOARD_CSS = path.resolve(__dirname, '../styles/dashboard.css');
 
 describe('dashboard "Family" layout renders members as columns, not stacked rows', () => {
-  const css = readFileSync(DASHBOARD_CSS, 'utf-8');
+  const css = readFileSync(DASHBOARD_CSS, 'utf-8').replace(/\r\n/g, '\n');
 
   function ruleBodyFor(selector: string): string {
     const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

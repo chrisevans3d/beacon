@@ -13,7 +13,7 @@ const fsp = require('fs/promises');
 const path = require('path');
 const WebSocket = require('ws');
 
-const PORT = 3000;
+const PORT = Number(process.env.BEACON_PORT || 3000);
 const DIST = process.env.BEACON_DIST || '/app/dist';
 const SUPERVISOR_TOKEN = process.env.SUPERVISOR_TOKEN || '';
 const HA_API_BASE = process.env.HA_API_BASE_OVERRIDE || 'http://supervisor/core';
@@ -698,7 +698,13 @@ function handleVoiceAction(req, res) {
   });
 }
 
+const handleTreasureQuest = require('./treasure-quest.cjs').createTreasureQuestHandler(DATA_DIR, collectBody);
+
 const server = http.createServer((req, res) => {
+  if (req.url === '/beacon-action/treasure-quest') {
+    handleTreasureQuest(req, res);
+    return;
+  }
   // Voice / natural-language action API
   if (req.url === '/beacon-action/voice') {
     handleVoiceAction(req, res);

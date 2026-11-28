@@ -77,6 +77,46 @@ calendar, task and service actions can affect real household data.
   depends on the HA weather provider. The 6 PM–6 AM planning window is not a
   calculation of astronomical darkness.
 
+### Treasure Quest
+
+Open **Treasure Quest** in the sidebar (under **More** on mobile) and use
+**Choose participants** to enroll existing child profiles. The chart follows
+Monday through Sunday. Tap a star to award or correct it, and use the week
+arrows to view past charts. When you hand over a physical treasure, choose
+**Claim Treasure** and confirm to spend 15 stars. Remaining stars carry forward.
+An award correction is blocked if it would leave fewer earned stars than
+the child has already spent.
+
+Add **Treasure Quest** from the Advanced Dashboard card picker in the main or
+sidebar region. Tap a child's row to open their chart. The page and card share
+updates immediately on the same display. Other displays refresh within about
+15 seconds. If a stale edit is rejected, review the refreshed balance before
+retrying.
+
+Treasure Quest uses the Beacon server's persistent data directory and works
+over local HTTP. If a parent PIN is configured in Family settings, it locks
+the editing controls for that display. This is a browser-side convenience
+lock. The add-on's normal server access controls still apply. The feature
+tracks physical rewards and has no connection to a Minecraft account or game.
+
+#### Preview Treasure Quest locally
+
+Run from the checkout root in PowerShell:
+
+```powershell
+npm.cmd ci
+npm.cmd run build
+$env:BEACON_DIST = (Resolve-Path ./dist).Path
+$env:BEACON_DATA = Join-Path $PWD '.treasure-quest-preview'
+$env:BEACON_PORT = '3100'
+Get-Content server.js -Raw | node --input-type=commonjs
+```
+
+Open http://localhost:3100, add children in **Settings → Family**, and enroll
+them on the Treasure Quest page. Keep the same data directory between restarts
+to retain awards. A Vite-only preview has no Treasure Quest storage API.
+Run the server-side ledger tests with `node --test scripts/treasure-quest.test.cjs`.
+
 ### Development and updates
 
 Work in the existing checkout: `npm ci`, `npm test -- --maxWorkers=4`,

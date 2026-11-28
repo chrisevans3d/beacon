@@ -32,6 +32,7 @@ export const pt: Record<TranslationKey, string> = {
   'cards.nightSky.maxAltitude': 'Maximum elevation above horizon (0–90°)',
   'cards.weatherHeader.displayName': 'Night Sky — Header',
   'cards.nextFiveDays.displayName': 'Next 5 Days',
+  'nav.treasureQuest': 'Treasure Quest',
   'nav.grounded': 'Grounded',
   'nav.chores': 'Tarefas',
   'nav.grocery': 'Listas',
